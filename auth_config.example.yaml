@@ -1,0 +1,24 @@
+# Demo accounts only. Copy this file to auth_config.yaml, then change the
+# passwords and cookie key before using the app for anything real.
+credentials:
+  usernames:
+    admin:
+      name: Admin User
+      email: admin@example.com
+      password: "$2b$12$lT877ur5ZoeqggHOC0qAg.MnnXivhEpWjXpMuxr1esI5tua2nORlC"
+      role: admin
+    analyst:
+      name: Data Analyst
+      email: analyst@example.com
+      password: "$2b$12$NZ8tFnM.naxs0egXVENqduOXUDLcxfQkL.OLecq8EwkrMjTlzpYYW"
+      role: analyst
+    viewer:
+      name: Viewer
+      email: viewer@example.com
+      password: "$2b$12$mOk8MT9QCALEz/U8vhJUG.ikoahWsDJZKVjYdSVF8OF1IXxI1FEcW"
+      role: viewer
+
+cookie:
+  name: ai_dataset_analyst_cookie
+  key: change_me_to_a_long_random_string
+  expiry_days: 7

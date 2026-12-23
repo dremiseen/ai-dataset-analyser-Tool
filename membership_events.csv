@@ -1,0 +1,221 @@
+member_id,join_date,industry,membership_tier,events_attended,engagement_score,renewal_probability,annual_revenue,status
+M1000,2025-02-02,Finance,Standard,3,83.0,0.91,2016.66,Cancelled
+M1001,2025-07-01,Manufacturing,Standard,7,79.0,0.82,2141.41,Active
+M1002,2025-06-12,Tech,Premium,4,61.0,0.66,2096.28,Active
+M1003,2025-11-26,Tech,Executive,4,20.0,0.81,525.24,Active
+M1004,2025-09-25,Retail,Standard,3,58.0,0.58,491.39,At Risk
+M1005,2025-09-13,Tech,Standard,3,49.0,0.86,1081.59,Active
+M1006,2025-04-26,Tech,Premium,7,62.0,0.42,539.37,Active
+M1007,2025-12-03,Retail,Premium,5,34.0,0.6,2029.09,At Risk
+M1008,2025-06-06,Retail,Standard,5,97.0,0.55,1036.48,Active
+M1009,2025-09-26,Healthcare,Premium,2,58.0,0.72,1930.87,Active
+M1010,2025-12-13,Tech,Executive,5,62.0,0.66,952.36,Active
+M1011,2025-12-21,Healthcare,Standard,9,43.0,0.72,998.18,At Risk
+M1012,2025-03-09,Healthcare,Standard,4,61.0,0.49,1059.92,At Risk
+M1013,2025-01-26,Tech,Standard,7,49.0,0.83,1976.68,Active
+M1014,2025-03-02,Retail,Premium,2,85.0,0.9,546.64,At Risk
+M1015,2025-02-10,Manufacturing,Executive,3,57.0,0.45,999.17,Active
+M1016,2025-08-12,Retail,Executive,6,39.0,0.58,1059.51,Active
+M1017,2025-10-07,Tech,Standard,2,88.0,0.5,512.82,Active
+M1018,2025-08-02,Tech,Standard,4,59.0,0.92,1035.48,Active
+M1019,2025-07-20,Healthcare,Executive,1,88.0,0.68,964.12,Active
+M1020,2025-06-19,Finance,Premium,5,79.0,0.98,526.51,Active
+M1021,2025-03-05,Finance,Premium,2,63.0,0.57,510.4,Cancelled
+M1022,2025-03-26,Retail,Standard,4,91.0,0.43,950.63,Active
+M1023,2025-08-07,Retail,Premium,4,49.0,0.89,995.46,Active
+M1024,2025-04-13,Healthcare,Standard,4,60.0,0.36,507.2,At Risk
+M1025,2025-04-22,Retail,Standard,3,,0.56,480.54,Active
+M1026,2025-08-01,Tech,Premium,3,91.0,0.71,2180.36,Active
+M1027,2025-03-08,Retail,Executive,3,39.0,0.58,1096.34,Active
+M1028,2025-12-10,Retail,Standard,7,61.0,0.98,2032.36,At Risk
+M1029,2025-02-06,Retail,Premium,3,69.0,0.61,1050.05,Active
+M1030,2025-09-17,Retail,Standard,4,96.0,0.73,2053.32,At Risk
+M1031,2025-09-04,Retail,Standard,7,65.0,0.92,482.37,Active
+M1032,2025-07-13,Healthcare,Standard,1,57.0,0.89,495.82,Active
+M1033,2025-02-13,Manufacturing,Premium,4,87.0,0.64,2195.34,Active
+M1034,2025-10-17,Manufacturing,Standard,3,,0.9,531.38,Active
+M1035,2025-04-12,Finance,Premium,2,74.0,0.77,533.33,Cancelled
+M1036,2025-09-13,Healthcare,Executive,7,37.0,0.83,535.7,At Risk
+M1037,2025-03-02,Manufacturing,Premium,1,75.0,0.21,1921.34,Active
+M1038,2025-07-20,Tech,Standard,4,70.0,0.8,973.24,Cancelled
+M1039,2025-02-14,Manufacturing,Premium,7,66.0,0.93,491.06,Active
+M1040,2025-09-01,Manufacturing,Standard,4,70.0,0.34,2001.62,At Risk
+M1041,2025-01-27,Tech,Premium,2,67.0,0.48,960.98,At Risk
+M1042,2025-12-03,Finance,Standard,4,76.0,0.44,492.31,Cancelled
+M1043,2025-12-24,Tech,Standard,5,56.0,0.66,477.92,Active
+M1044,2025-09-26,Tech,Standard,3,68.0,0.98,1015.69,Active
+M1045,2025-09-06,Finance,Standard,4,94.0,0.83,1008.3,At Risk
+M1046,2025-03-07,Tech,Standard,3,39.0,0.7,514.83,Active
+M1047,2025-03-25,Manufacturing,Executive,4,55.0,0.85,1002.8,Active
+M1048,2025-11-23,Healthcare,Standard,3,55.0,0.63,2128.81,Active
+M1049,2025-10-16,Manufacturing,Standard,4,87.0,0.98,972.48,At Risk
+M1050,2025-08-20,Tech,Standard,6,66.0,0.44,1088.36,Active
+M1051,2025-09-25,Retail,Standard,3,83.0,0.45,1070.12,At Risk
+M1052,2025-08-15,Finance,Standard,4,54.0,0.76,1023.85,Active
+M1053,2025-12-07,Manufacturing,Premium,2,24.0,0.98,2172.11,Active
+M1054,2025-11-16,Healthcare,Premium,4,61.0,0.54,1094.33,Active
+M1055,2025-06-02,Healthcare,Standard,4,86.0,0.89,504.58,Active
+M1056,2025-02-10,Finance,Standard,7,88.0,0.78,506.0,Active
+M1057,2025-06-15,Manufacturing,Standard,9,90.0,0.5,474.94,Active
+M1058,2025-07-21,Healthcare,Premium,5,63.0,0.82,515.26,Active
+M1059,2025-05-22,Retail,Standard,3,77.0,0.36,2104.08,At Risk
+M1060,2025-06-27,Manufacturing,Standard,4,64.0,0.68,498.51,Active
+M1061,2025-03-20,Tech,Standard,7,85.0,0.58,2187.73,Active
+M1062,2025-03-16,Retail,Premium,3,86.0,0.82,1061.07,At Risk
+M1063,2025-01-13,Tech,Standard,1,78.0,0.84,1042.14,Active
+M1064,2025-10-04,Healthcare,Executive,5,,0.56,2148.73,Active
+M1065,2025-10-15,Finance,Executive,0,37.0,0.67,541.1,Active
+M1066,2025-07-25,Tech,Premium,3,18.0,0.98,1990.12,Active
+M1067,2025-03-20,Manufacturing,Standard,2,46.0,0.82,514.84,Active
+M1068,2025-09-17,Manufacturing,Standard,3,62.0,0.5,1941.21,Active
+M1069,2025-11-12,Manufacturing,Standard,3,50.0,0.59,2171.97,Active
+M1070,2025-07-01,Retail,Standard,2,,0.71,539.52,At Risk
+M1071,2025-09-04,Finance,Premium,1,58.0,0.54,1056.85,Active
+M1072,2025-01-23,Tech,Executive,5,81.0,0.62,534.34,Active
+M1073,2025-05-03,Finance,Standard,4,68.0,0.7,1929.08,Active
+M1074,2025-09-15,Finance,Standard,4,60.0,0.69,523.3,At Risk
+M1075,2025-05-03,Finance,Premium,4,55.0,0.76,1036.3,Active
+M1076,2025-08-02,Tech,Executive,7,53.0,0.6,1950.85,Active
+M1077,2025-03-07,Retail,Premium,5,68.0,0.66,1027.74,Active
+M1078,2025-03-22,Manufacturing,Standard,4,52.0,0.36,536.17,Active
+M1079,2025-11-06,Finance,Premium,4,66.0,0.75,483.83,Active
+M1080,2025-08-03,Healthcare,Standard,4,79.0,0.63,1091.75,Active
+M1081,2025-07-26,Finance,Standard,3,62.0,0.7,1076.89,Cancelled
+M1082,2025-03-03,Healthcare,Standard,3,50.0,0.76,1990.94,Cancelled
+M1083,2025-04-16,Retail,Standard,5,93.0,0.59,2139.09,At Risk
+M1084,2025-09-19,Finance,Executive,1,65.0,0.76,989.34,Cancelled
+M1085,2025-10-27,Finance,Standard,3,49.0,0.46,1939.24,Active
+M1086,2025-07-05,Healthcare,Premium,7,,0.62,971.21,Cancelled
+M1087,2025-02-20,Manufacturing,Executive,3,80.0,0.74,2078.77,Active
+M1088,2025-04-05,Manufacturing,Standard,3,65.0,0.98,535.37,Active
+M1089,2025-09-08,Finance,Premium,4,78.0,0.75,508.1,At Risk
+M1090,2025-02-18,Manufacturing,Executive,2,64.0,0.73,481.68,Active
+M1091,2025-02-23,Healthcare,Standard,3,79.0,0.83,1078.91,Active
+M1092,2025-02-20,Healthcare,Premium,3,64.0,0.47,2183.99,Active
+M1093,2025-08-25,Retail,Executive,6,39.0,0.8,2080.33,Active
+M1094,2025-08-03,Tech,Premium,4,66.0,0.7,992.56,Active
+M1095,2025-11-06,Tech,Premium,3,,0.84,475.63,Active
+M1096,2025-05-24,Healthcare,Executive,2,60.0,0.79,976.56,At Risk
+M1097,2025-10-18,Finance,Executive,3,70.0,0.54,2011.87,Cancelled
+M1098,2025-09-11,Manufacturing,Standard,4,67.0,0.98,1933.58,Active
+M1099,2025-02-05,Finance,Standard,4,30.0,0.98,965.29,At Risk
+M1100,2025-02-07,Tech,Premium,1,49.0,0.81,1917.91,Active
+M1101,2025-11-03,Manufacturing,Premium,4,76.0,0.78,1016.49,Active
+M1102,2025-02-12,Manufacturing,Standard,2,67.0,0.95,950.55,Cancelled
+M1103,2025-07-24,Finance,Executive,3,54.0,0.68,1942.72,At Risk
+M1104,2025-11-22,Finance,Standard,3,69.0,0.81,2019.75,Cancelled
+M1105,2025-10-02,Finance,Standard,3,47.0,0.72,2178.41,Active
+M1106,2025-02-03,Retail,Standard,4,63.0,0.61,517.36,Cancelled
+M1107,2025-10-16,Healthcare,Premium,4,46.0,0.84,1030.59,At Risk
+M1108,2025-10-08,Finance,Standard,0,69.0,0.56,1951.22,Active
+M1109,2025-03-22,Healthcare,Standard,5,42.0,0.74,1075.3,Active
+M1110,2025-12-01,Retail,Premium,3,100.0,0.94,2131.46,Active
+M1111,2025-03-02,Tech,Standard,2,46.0,0.69,506.39,Cancelled
+M1112,2025-03-02,Retail,Executive,8,47.0,0.79,1024.56,Active
+M1113,2025-01-13,Tech,Standard,5,100.0,0.89,1051.7,At Risk
+M1114,2025-08-01,Retail,Executive,4,79.0,0.98,963.2,Active
+M1115,2025-12-27,Finance,Standard,5,95.0,0.85,1951.62,Active
+M1116,2025-10-27,Tech,Executive,4,38.0,0.68,521.16,Active
+M1117,2025-12-03,Manufacturing,Standard,6,85.0,0.97,2036.87,Active
+M1118,2025-07-27,Manufacturing,Premium,3,66.0,0.4,2174.54,Active
+M1119,2025-01-23,Tech,Standard,2,36.0,0.59,980.26,Active
+M1120,2025-07-25,Finance,Standard,7,59.0,0.43,1058.46,Active
+M1121,2025-11-16,Healthcare,Premium,2,94.0,0.92,1933.46,Active
+M1122,2025-07-14,Tech,Premium,4,57.0,0.74,1013.54,Active
+M1123,2025-11-18,Manufacturing,Premium,1,83.0,0.52,545.02,Active
+M1124,2025-11-08,Retail,Standard,4,71.0,0.97,2176.31,Active
+M1125,2025-03-12,Manufacturing,Standard,4,65.0,0.4,2026.3,At Risk
+M1126,2025-07-09,Retail,Premium,3,55.0,0.83,547.66,At Risk
+M1127,2025-04-02,Tech,Standard,5,74.0,0.8,2155.32,Active
+M1128,2025-07-26,Tech,Standard,7,84.0,0.65,541.54,Cancelled
+M1129,2025-06-25,Tech,Premium,3,68.0,0.8,494.15,Active
+M1130,2025-03-21,Tech,Standard,5,,0.4,1062.18,Cancelled
+M1131,2025-09-14,Retail,Premium,4,43.0,0.95,1033.28,Active
+M1132,2025-08-13,Healthcare,Standard,6,50.0,0.98,2114.65,Active
+M1133,2025-08-11,Tech,Premium,5,72.0,0.76,515.27,Cancelled
+M1134,2025-10-24,Tech,Standard,5,56.0,0.75,481.67,At Risk
+M1135,2025-10-04,Retail,Premium,4,,0.69,1060.43,Active
+M1136,2025-02-06,Healthcare,Standard,3,56.0,0.45,1062.39,At Risk
+M1137,2025-11-26,Finance,Premium,5,59.0,0.87,984.92,Active
+M1138,2025-01-04,Manufacturing,Standard,6,55.0,0.8,990.88,Active
+M1139,2025-12-03,Healthcare,Premium,3,90.0,0.98,1080.28,At Risk
+M1140,2025-01-10,Retail,Premium,0,40.0,0.49,1961.36,At Risk
+M1141,2025-10-20,Manufacturing,Standard,6,40.0,0.55,1076.61,At Risk
+M1142,2025-12-15,Manufacturing,Premium,3,72.0,0.77,485.57,At Risk
+M1143,2025-03-15,Retail,Standard,3,62.0,0.6,515.19,At Risk
+M1144,2025-11-09,Retail,Premium,5,86.0,0.76,529.24,Cancelled
+M1145,2025-03-01,Healthcare,Premium,4,71.0,0.93,2038.54,Active
+M1146,2025-05-18,Finance,Standard,6,48.0,0.8,1985.18,At Risk
+M1147,2025-02-01,Manufacturing,Standard,4,70.0,0.92,2146.69,Active
+M1148,2025-01-17,Tech,Standard,3,70.0,0.56,1003.78,Active
+M1149,2025-05-04,Finance,Executive,2,69.0,0.64,512.12,Active
+M1150,2025-09-13,Manufacturing,Standard,6,47.0,0.73,504.36,Cancelled
+M1151,2025-10-26,Tech,Premium,4,60.0,0.49,518.89,Active
+M1152,2025-03-22,Tech,Executive,1,41.0,0.86,2089.12,Active
+M1153,2025-10-21,Finance,Executive,3,51.0,0.64,511.7,Active
+M1154,2025-09-13,Tech,Standard,4,,0.74,2178.43,Active
+M1155,2025-02-19,Retail,Premium,6,70.0,0.68,1012.25,Active
+M1156,2025-03-12,Manufacturing,Standard,1,79.0,0.61,2012.15,Cancelled
+M1157,2025-04-16,Healthcare,Standard,2,80.0,0.68,1010.78,Cancelled
+M1158,2025-04-21,Finance,Premium,7,44.0,0.73,2032.69,Active
+M1159,2025-06-15,Finance,Standard,3,,0.65,971.08,At Risk
+M1160,2025-11-11,Tech,Premium,1,58.0,0.92,2102.14,At Risk
+M1161,2025-01-11,Manufacturing,Premium,8,69.0,0.58,1010.99,Active
+M1162,2025-09-23,Manufacturing,Premium,3,51.0,0.96,537.11,Active
+M1163,2025-06-18,Healthcare,Premium,2,62.0,0.69,1083.36,Active
+M1164,2025-07-15,Manufacturing,Standard,2,76.0,0.83,503.03,Active
+M1165,2025-04-09,Manufacturing,Standard,1,73.0,0.52,2050.25,At Risk
+M1166,2025-03-09,Finance,Standard,6,70.0,0.66,474.27,Active
+M1167,2025-09-25,Healthcare,Premium,6,69.0,0.98,485.32,Cancelled
+M1168,2025-01-14,Tech,Standard,4,35.0,0.68,966.99,At Risk
+M1169,2025-09-23,Retail,Executive,6,45.0,0.72,2055.49,Active
+M1170,2025-05-19,Manufacturing,Premium,5,88.0,0.59,2037.0,Active
+M1171,2025-11-05,Manufacturing,Standard,1,66.0,0.76,483.56,Active
+M1172,2025-06-07,Retail,Premium,5,64.0,0.36,492.37,Cancelled
+M1173,2025-07-23,Manufacturing,Standard,2,54.0,0.9,1918.79,At Risk
+M1174,2025-12-06,Finance,Executive,4,43.0,0.7,991.41,Active
+M1175,2025-09-20,Healthcare,Standard,6,93.0,0.98,1024.82,Active
+M1176,2025-05-19,Tech,Premium,5,95.0,0.82,1078.6,Active
+M1177,2025-05-13,Retail,Premium,4,62.0,0.88,2005.91,Active
+M1178,2025-02-02,Tech,Standard,3,79.0,0.85,1020.68,Active
+M1179,2025-06-06,Finance,Premium,4,70.0,0.96,490.86,Active
+M1180,2025-10-23,Manufacturing,Premium,4,94.0,0.65,1090.44,Cancelled
+M1181,2025-06-22,Retail,Executive,2,74.0,0.73,483.9,Active
+M1182,2025-09-03,Finance,Premium,4,52.0,0.89,2000.57,Active
+M1183,2025-02-04,Manufacturing,Standard,4,69.0,0.66,2059.58,Active
+M1184,2025-11-22,Manufacturing,Standard,4,37.0,0.65,1071.48,Active
+M1185,2025-02-15,Tech,Premium,4,70.0,0.62,481.13,At Risk
+M1186,2025-10-10,Finance,Executive,7,72.0,0.7,964.95,Active
+M1187,2025-03-18,Healthcare,Premium,3,37.0,0.63,524.2,Active
+M1188,2025-02-16,Finance,Standard,3,49.0,0.47,1049.23,Cancelled
+M1189,2025-08-14,Tech,Standard,4,77.0,0.86,529.3,Active
+M1190,2025-03-22,Tech,Premium,3,82.0,0.49,1941.82,Active
+M1191,2025-03-17,Manufacturing,Premium,5,100.0,0.67,960.44,Active
+M1192,2025-07-11,Finance,Standard,7,43.0,0.78,2101.2,Active
+M1193,2025-01-23,Finance,Premium,2,52.0,0.75,511.61,At Risk
+M1194,2025-11-15,Retail,Premium,2,90.0,0.56,1906.46,At Risk
+M1195,2025-03-22,Manufacturing,Premium,1,46.0,0.91,525.74,Active
+M1196,2025-11-03,Manufacturing,Standard,5,79.0,0.62,525.54,At Risk
+M1197,2025-10-23,Finance,Standard,4,90.0,0.98,1915.57,Cancelled
+M1198,2025-05-03,Manufacturing,Premium,5,62.0,0.98,1045.67,Active
+M1199,2025-04-03,Tech,Executive,3,79.0,0.45,481.09,Active
+M1200,2025-06-07,Tech,Standard,4,41.0,0.45,536.51,At Risk
+M1201,2025-05-13,Healthcare,Standard,2,65.0,0.27,970.05,Active
+M1202,2025-04-07,Manufacturing,Standard,3,52.0,0.98,545.74,Cancelled
+M1203,2025-12-01,Tech,Standard,2,59.0,0.81,2061.83,At Risk
+M1204,2025-02-20,Finance,Standard,5,66.0,0.44,2129.83,Active
+M1205,2025-10-22,Healthcare,Premium,8,62.0,0.93,2014.24,At Risk
+M1206,2025-05-17,Retail,Standard,4,69.0,0.6,1061.2,Cancelled
+M1207,2025-04-05,Tech,Standard,8,100.0,0.88,1072.16,Active
+M1208,2025-12-04,Healthcare,Executive,4,69.0,0.81,529.91,Active
+M1209,2025-11-27,Tech,Standard,4,68.0,0.53,502.71,Active
+M1210,2025-06-21,Tech,Executive,6,80.0,0.56,2099.36,Active
+M1211,2025-09-08,Manufacturing,Standard,9,58.0,0.75,546.75,Active
+M1212,2025-03-27,Finance,Premium,8,61.0,0.74,964.71,Active
+M1213,2025-09-18,Manufacturing,Executive,3,41.0,0.73,525.36,At Risk
+M1214,2025-11-19,Manufacturing,Premium,7,90.0,0.82,497.75,Active
+M1215,2025-05-11,Healthcare,Standard,7,100.0,0.83,1927.13,At Risk
+M1216,2025-06-05,Healthcare,Premium,6,88.0,0.7,494.8,Cancelled
+M1217,2025-08-13,Retail,Standard,1,94.0,0.78,1903.8,Active
+M1218,2025-10-01,Manufacturing,Executive,2,64.0,0.86,478.14,Active
+M1219,2025-06-24,Retail,Standard,4,79.0,0.76,2117.03,Active
