@@ -51,7 +51,11 @@ st.set_page_config(
 # AUTHENTICATION SETUP
 # ─────────────────────────────────────────────
 def load_auth_config():
-    config_path = os.path.join(os.path.dirname(__file__), "auth_config.yaml")
+    # Use private accounts if set up, otherwise the demo accounts
+    folder = os.path.dirname(os.path.abspath(__file__))
+    config_path = os.path.join(folder, "auth_config.yaml")
+    if not os.path.exists(config_path):
+        config_path = os.path.join(folder, "auth_config.example.yaml")
     if not os.path.exists(config_path):
         return None
     with open(config_path) as f:

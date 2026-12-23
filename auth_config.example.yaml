@@ -1,4 +1,4 @@
-# Demo accounts only. Copy this file to auth_config.yaml, then change the
+# Demo accounts, used when auth_config.yaml does not exist. Copy this file to auth_config.yaml, then change the
 # passwords and cookie key before using the app for anything real.
 credentials:
   usernames:

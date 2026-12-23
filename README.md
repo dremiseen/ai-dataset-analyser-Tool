@@ -19,7 +19,6 @@ A web app that turns a spreadsheet or database into insights, charts and a PDF r
 python -m venv .venv
 .venv\Scripts\activate          # Mac/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-copy auth_config.example.yaml auth_config.yaml    # Mac/Linux: use cp
 streamlit run app2.py
 ```
 
@@ -31,7 +30,7 @@ Demo logins:
 | analyst | analyst123 | Analyst |
 | viewer | viewer123 | Viewer |
 
-These are for local demo use only.
+The demo logins work straight away. To use your own accounts, copy `auth_config.example.yaml` to `auth_config.yaml` and change the passwords and cookie key.
 
 ### Optional: turn on Claude
 
