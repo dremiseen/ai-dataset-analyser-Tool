@@ -6,6 +6,7 @@ Set:  ANTHROPIC_API_KEY in a .env file (see .env.example)
 """
 
 import os
+from datetime import date
 from io import BytesIO
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -37,6 +38,14 @@ try:
 except ImportError:
     run_anomaly_detection = None
     anomaly_summary_text = None
+
+from safe_query import UnsafeQuery, run_safe_query
+
+MODEL = "claude-haiku-5-5"
+
+# Limits that keep the cost of a shared demo under control
+MAX_QUESTIONS_PER_SESSION = 20
+MAX_QUESTIONS_PER_DAY = 200
 
 # ─────────────────────────────────────────────
 # PAGE CONFIG
@@ -363,24 +372,19 @@ def make_summary_text(df: pd.DataFrame, profile: dict, insights: list[str]) -> s
 # PANDAS QUERY EXECUTOR
 # ─────────────────────────────────────────────
 def run_pandas_query(df: pd.DataFrame, query_code: str) -> str:
-    BLOCKED = ["import ", "open(", "exec(", "eval(", "os.", "sys.",
-               "subprocess", "write", "to_csv", "to_excel", "__"]
-    for bad in BLOCKED:
-        if bad in query_code:
-            return f"Blocked: query contains disallowed operation '{bad}'."
-
-    local_env = {"df": df, "pd": pd}
     try:
-        result = eval(query_code, {"__builtins__": {}}, local_env)
+        result = run_safe_query(df, query_code)
         if isinstance(result, pd.DataFrame):
             if result.empty:
                 return "No rows matched that query."
-            return result.to_string(index=True, max_rows=50)
+            return result.to_string(index=True, max_rows=50)[:8000]
         if isinstance(result, pd.Series):
             if result.empty:
                 return "No results."
-            return result.to_string(max_rows=50)
-        return str(result)
+            return result.to_string(max_rows=50)[:8000]
+        return str(result)[:8000]
+    except UnsafeQuery as e:
+        return f"Blocked for safety: {e}."
     except Exception as e:
         return f"Query error: {e}"
 
@@ -393,6 +397,31 @@ def _get_client():
     if not api_key or anthropic is None:
         return None, None
     return anthropic.Anthropic(api_key=api_key), api_key
+
+
+def _reply_text(response) -> str:
+    """Join the text parts of a reply (it can contain other block types)."""
+    text = "".join(b.text for b in response.content if b.type == "text").strip()
+    return text or "Claude could not answer that. Please try rewording the question."
+
+
+@st.cache_resource
+def _daily_usage() -> dict:
+    return {"day": None, "count": 0}
+
+
+def _question_allowed() -> bool:
+    """Count this question and check it against the session and daily limits."""
+    usage = _daily_usage()
+    today = date.today()
+    if usage["day"] != today:
+        usage["day"], usage["count"] = today, 0
+    asked = st.session_state.get("questions_asked", 0)
+    if asked >= MAX_QUESTIONS_PER_SESSION or usage["count"] >= MAX_QUESTIONS_PER_DAY:
+        return False
+    st.session_state["questions_asked"] = asked + 1
+    usage["count"] += 1
+    return True
 
 
 def ask_claude(
@@ -413,6 +442,12 @@ def ask_claude(
             None,
         )
 
+    if not _question_allowed():
+        return "⚠️ This demo has reached its question limit. Please try again later.", None
+
+    user_question = user_question[:1000]
+    summary_text = summary_text[:20000]
+
     # ── Executive summary mode ──
     if executive_mode:
         system = f"""You are a sharp, business-focused data analyst assistant.
@@ -425,12 +460,13 @@ DATASET SUMMARY:
 """
         try:
             response = client.messages.create(
-                model="claude-haiku-4-5-20251001",
-                max_tokens=1024,
+                model=MODEL,
+                thinking={"type": "disabled"},
+                max_tokens=1500,
                 system=system,
                 messages=[{"role": "user", "content": "Give me the executive summary."}],
             )
-            return response.content[0].text, None
+            return _reply_text(response), None
         except Exception as e:
             return f"❌ Claude API error: {e}", None
 
@@ -440,7 +476,7 @@ DATASET SUMMARY:
         for col in df.columns:
             sample = df[col].dropna().head(3).tolist()
             schema_lines.append(f"  {col} ({df[col].dtype}): {sample}")
-    schema_text = "\n".join(schema_lines)
+    schema_text = "\n".join(schema_lines)[:20000]
 
     # ── Step 1: Decide ANSWER or QUERY ──
     step1_system = f"""You are a data analyst assistant. The user has uploaded a dataset.
@@ -461,17 +497,20 @@ Rules:
   QUERY: <single-line pandas expression using `df`, e.g. df[df['profit'] < 5]>
 - The pandas expression must be a single line that can be passed to eval().
 - Do not use markdown, code blocks, or explanation — just ANSWER: or QUERY: followed by the content.
+- Use simple read-only pandas methods such as groupby, agg, sort_values, head and str.contains.
+  Do not use lambda, apply, query, eval, merge, list comprehensions or anything that reads or writes files.
 - Column names are case-sensitive. Use the exact names from the schema.
 """
 
     try:
         step1 = client.messages.create(
-            model="claude-haiku-4-5-20251001",
-            max_tokens=512,
+            model=MODEL,
+            thinking={"type": "disabled"},
+            max_tokens=800,
             system=step1_system,
             messages=[{"role": "user", "content": user_question}],
         )
-        step1_text = step1.content[0].text.strip()
+        step1_text = _reply_text(step1)
     except Exception as e:
         return f"❌ Claude API error (step 1): {e}", None
 
@@ -502,16 +541,17 @@ DATASET SUMMARY:
         )
 
         # Strip any extra keys from history before sending to API
-        clean_history = [{"role": m["role"], "content": m["content"]} for m in chat_history]
+        clean_history = [{"role": m["role"], "content": m["content"]} for m in chat_history[-10:]]
 
         try:
             step2 = client.messages.create(
-                model="claude-haiku-4-5-20251001",
-                max_tokens=1024,
+                model=MODEL,
+                thinking={"type": "disabled"},
+                max_tokens=1500,
                 system=step2_system,
                 messages=clean_history + [{"role": "user", "content": step2_user}],
             )
-            return step2.content[0].text.strip(), query_code
+            return _reply_text(step2), query_code
         except Exception as e:
             return f"❌ Claude API error (step 2): {e}", query_code
 
@@ -547,14 +587,18 @@ with st.sidebar:
         help="Supports CSV, Excel (.xlsx/.xls), and SQLite databases (.db/.sqlite)"
     )
     st.divider()
-    st.header("🗂 Sample files")
-    st.markdown(
-        "Use the files in your `data/` folder to test:\n"
-        "- `retail_sales.csv`\n"
-        "- `membership_events.csv`\n"
-        "- `marketing_performance.csv`\n"
-        "- Any `.db` or `.sqlite` database file"
+    st.header("🗂 Sample data")
+    sample_name = st.selectbox(
+        "No file to hand? Try one of these:",
+        ["retail_sales.csv", "membership_events.csv", "marketing_performance.csv", "sample_database.db"],
+        index=None,
+        placeholder="Choose a sample",
+        disabled=user_role == "viewer",
     )
+    if uploaded_file is None and sample_name:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), sample_name), "rb") as f:
+            uploaded_file = BytesIO(f.read())
+        uploaded_file.name = sample_name
     st.divider()
     st.header("🤖 AI status")
     api_key = os.getenv("ANTHROPIC_API_KEY")
@@ -573,7 +617,7 @@ if user_role == "viewer":
     st.stop()
 
 if uploaded_file is None:
-    st.info("👆 Upload a file from the sidebar to get started.")
+    st.info("👈 Upload a file or choose sample data in the sidebar to get started.")
     st.stop()
 
 if uploaded_file.name != st.session_state.last_file_name:

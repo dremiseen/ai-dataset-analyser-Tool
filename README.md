@@ -38,6 +38,8 @@ Copy `.env.example` to `.env` and add your own Anthropic API key. Everything exc
 
 ## Try it with the sample data
 
+Choose one in the app's sidebar, or upload it yourself:
+
 - `retail_sales.csv`
 - `membership_events.csv`
 - `marketing_performance.csv`
@@ -56,8 +58,9 @@ Some questions to ask:
 | `app2.py` | The main app |
 | `anomaly_detection.py` | Outlier and anomaly detection |
 | `pdf_export.py` | PDF report builder |
+| `safe_query.py` | Safety checks for AI-written queries |
 | `app.py`, `app1.py` | Earlier versions, kept to show how the project developed |
 
 ## Security note
 
-The chat feature runs pandas code written by the AI model, so run the app locally with data you trust.
+The chat feature runs pandas code written by the AI model. `safe_query.py` checks each query first and only allows read-only operations from an allowlist. The app also limits how many AI questions can be asked per session and per day.
